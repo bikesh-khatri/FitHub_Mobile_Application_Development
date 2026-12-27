@@ -1,5 +1,9 @@
 import 'package:fithub/models/register_model.dart';
 import 'package:fithub/pages/login_page.dart';
+import 'package:fithub/widgets/auth_header_widget.dart';
+import 'package:fithub/widgets/google_button_widget.dart';
+import 'package:fithub/widgets/my_button_widget.dart';
+import 'package:fithub/widgets/my_text_form_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RegisterPage extends StatefulWidget {
@@ -16,17 +20,18 @@ class _RegisterPageState extends State<RegisterPage> {
   final _globalKey = GlobalKey<FormState>();
 
   //controllers
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   @override
   void dispose() {
-    nameController.dispose();
-    emailController.dispose();
-    passwordController.dispose();
-    confirmPasswordController.dispose();
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
@@ -48,26 +53,7 @@ class _RegisterPageState extends State<RegisterPage> {
         child: Column(
           children: [
             // Top image with logo
-
-            SizedBox(
-              height: 240,
-              width: double.infinity,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // Background image
-                  Image.asset(
-                    'assets/images/background_pic.png',
-                    width: double.infinity,
-                    height: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-
-                  // Logo
-                  Image.asset('assets/icons/logo.png', width: 120, height: 120),
-                ],
-              ),
-            ),
+            const AuthHeaderWidget(height: 240),
 
             //White containar For Form
             Container(
@@ -109,33 +95,11 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                     ),
                     _gap,
-                    TextFormField(
-                      controller: nameController,
+                    MyTextFormField(
+                      controller: _nameController,
+                      hintText: "Bikesh Khatri",
                       validator: RegisterModel.validateName,
                       keyboardType: TextInputType.name,
-                      style: const TextStyle(fontSize: 14),
-                      decoration: InputDecoration(
-                        hintText: "Bikesh Khatri",
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        filled: true,
-                        fillColor: Color(0xFFE7E5E4),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.grey),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.blueAccent),
-                        ),
-                      ),
                     ),
                     _gap,
                     //Email Field
@@ -148,185 +112,78 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                     ),
                     _gap,
-                    TextFormField(
-                      controller: emailController,
+                    MyTextFormField(
+                      controller: _emailController,
+                      hintText: "bikesh@example.com",
                       validator: RegisterModel.validateEmail,
                       keyboardType: TextInputType.emailAddress,
-                      style: const TextStyle(fontSize: 14),
-                      decoration: InputDecoration(
-                        hintText: "bikesh@example.com",
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        filled: true,
-                        fillColor: Color(0xFFE7E5E4),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.grey),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.blueAccent),
-                        ),
-                      ),
                     ),
                     _gap,
                     //Password Field
                     const Text(
                       "Password",
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     _gap,
-                    TextFormField(
-                      controller: passwordController,
+                    MyTextFormField(
+                      controller: _passwordController,
+                      hintText: "Create password",
                       validator: RegisterModel.validatePassword,
-                      obscureText: true,
-                      style: const TextStyle(fontSize: 14),
-                      decoration: InputDecoration(
-                        hintText: "Create password",
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        filled: true,
-                        fillColor: Color(0xFFE7E5E4),
-                        suffixIcon: const Icon(
-                          Icons.visibility_outlined,
-                          size: 18,
-                          color: Color(0xFFA8A29E),
-                        ),
-
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.white),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.blueAccent),
-                        ),
+                      isObscure: true,
+                      borderColor: Colors.white,
+                      suffixIcon: const Icon(
+                        Icons.visibility_outlined,
+                        size: 18,
+                        color: Color(0xFFA8A29E),
                       ),
                     ),
                     _gap,
                     //Confirm Password Field
                     const Text(
                       "Confirm password",
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     _gap,
-                    TextFormField(
-                      controller: confirmPasswordController,
-                      validator: (value) => RegisterModel.validateConfirmPassword(
-                          value,
-                          passwordController.text,
-                        ),
-                      obscureText: true,
-                      style: const TextStyle(fontSize: 14),
-                      decoration: InputDecoration(
-                        hintText: "Re-enter password",
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        filled: true,
-                        fillColor: Color(0xFFE7E5E4),
-                        suffixIcon: const Icon(
-                          Icons.visibility_outlined,
-                          size: 18,
-                          color: Color(0xFFA8A29E),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.white),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.blueAccent),
-                        ),
+                    MyTextFormField(
+                      controller: _confirmPasswordController,
+                      hintText: "Re-enter password",
+                      validator: (value) =>
+                          RegisterModel.validateConfirmPassword(
+                            value,
+                            _passwordController.text,
+                          ),
+                      isObscure: true,
+                      borderColor: Colors.white,
+                      suffixIcon: const Icon(
+                        Icons.visibility_outlined,
+                        size: 18,
+                        color: Color(0xFFA8A29E),
                       ),
                     ),
                     _gap, _gap,
                     // Register button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: ElevatedButton(
-                        onPressed: register,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFF97316),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text(
-                          "Register",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
+                    MyButtonWidget(text: "Register", onPressed: register),
                     _gap, _gap,
                     Container(
                       alignment: .center,
                       child: Text(
                         "OR",
-                        style: TextStyle(fontSize: 11, color: Color(0xFFA8A29E)),
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFFA8A29E),
+                        ),
                       ),
                     ),
 
                     _gap, _gap,
                     //Signin with google
-                    SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: OutlinedButton(
-                        onPressed: () {},
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFAFAF9),
-                          foregroundColor: const Color(0xFF44403C),
-                          side: const BorderSide(color: Color(0xFFE7E5E4)),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: .center,
-                          children: [
-                            Image.asset(
-                              "assets/icons/google_icon.png",
-                              height: 29,
-                              width: 29,
-                            ),
-                            const SizedBox(width: 20),
-                            const Text(
-                              "Continue with Google",
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    GoogleButtonWidget(onPressed: () {}),
                     // Sign in
                     Row(
                       mainAxisAlignment: .center,

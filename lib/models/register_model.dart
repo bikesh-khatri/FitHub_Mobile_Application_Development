@@ -1,3 +1,5 @@
+import 'package:fithub/utils/validators.dart';
+
 class RegisterModel {
   // Full name validation
   static String? validateName(String? value) {
@@ -11,15 +13,7 @@ class RegisterModel {
   }
 
   // Email validation
-  static String? validateEmail(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return "Email cannot be empty";
-    }
-    if (!RegExp(r'^[\w.+-]+@([\w-]+\.)+[A-Za-z]{2,}$').hasMatch(value)) {
-      return "Enter a valid email";
-    }
-    return null;
-  }
+  static String? validateEmail(String? value) => validateEmailAddress(value);
 
   // Password validation
   static String? validatePassword(String? value) {

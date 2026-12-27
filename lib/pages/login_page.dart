@@ -1,7 +1,10 @@
-
 import 'package:fithub/models/login_model.dart';
 import 'package:fithub/pages/dashboard_page.dart';
 import 'package:fithub/pages/registration_page.dart';
+import 'package:fithub/widgets/auth_header_widget.dart';
+import 'package:fithub/widgets/google_button_widget.dart';
+import 'package:fithub/widgets/my_button_widget.dart';
+import 'package:fithub/widgets/my_text_form_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginPage extends StatefulWidget {
@@ -18,13 +21,13 @@ class _LoginPageState extends State<LoginPage> {
   final _globalKey = GlobalKey<FormState>();
 
   //controllers
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
   @override
   void dispose() {
-    emailController.dispose();
-    passwordController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 
@@ -33,8 +36,8 @@ class _LoginPageState extends State<LoginPage> {
     if (!_globalKey.currentState!.validate()) return;
 
     final loginModel = LoginModel(
-      emailController.text,
-      passwordController.text,
+      email: _emailController.text,
+      password: _passwordController.text,
     );
 
     if (loginModel.isCorrect()) {
@@ -57,26 +60,7 @@ class _LoginPageState extends State<LoginPage> {
         child: Column(
           children: [
             // Top image with logo
-
-            SizedBox(
-              height: 357,
-              width: double.infinity,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // Background image
-                  Image.asset(
-                    'assets/images/background_pic.png',
-                    width: double.infinity,
-                    height: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-
-                  // Logo
-                  Image.asset('assets/icons/logo.png', width: 120, height: 120),
-                ],
-              ),
-            ),
+            const AuthHeaderWidget(height: 357),
 
             //White containar For Form
             Container(
@@ -118,76 +102,36 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     _gap,
-                    TextFormField(
-                      controller: emailController,
+                    MyTextFormField(
+                      controller: _emailController,
+                      hintText: "bikesh@gmail.com",
                       validator: LoginModel.validateEmail,
                       keyboardType: TextInputType.emailAddress,
-                      style: const TextStyle(fontSize: 14),
-                      decoration: InputDecoration(
-                        hintText: "bikesh@gmail.com",
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        filled: true,
-                        fillColor: Color(0xFFE7E5E4),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.grey),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.blueAccent),
-                        ),
-                      ),
                     ),
                     _gap,
                     //Password Field
                     const Text(
                       "Password",
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     _gap,
-                    TextFormField(
-                      controller: passwordController,
+                    MyTextFormField(
+                      controller: _passwordController,
+                      hintText: "••••••••",
                       validator: LoginModel.validatePassword,
-                      obscureText: true,
-                      style: const TextStyle(fontSize: 14),
-                      decoration: InputDecoration(
-                        hintText: "••••••••",
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        filled: true,
-                        fillColor: Color(0xFFE7E5E4),
-                        suffixIcon: const Icon(
-                          Icons.visibility_outlined,
-                          size: 18,
-                          color: Color(0xFFA8A29E),
-                        ),
-                        suffixIconConstraints: const BoxConstraints(
-                          minWidth: 44,
-                          minHeight: 40,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.white),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.blueAccent),
-                        ),
+                      isObscure: true,
+                      borderColor: Colors.white,
+                      suffixIcon: const Icon(
+                        Icons.visibility_outlined,
+                        size: 18,
+                        color: Color(0xFFA8A29E),
+                      ),
+                      suffixIconConstraints: const BoxConstraints(
+                        minWidth: 44,
+                        minHeight: 40,
                       ),
                     ),
                     // Forgot password
@@ -208,72 +152,23 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     _gap,
                     // Sign in button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: ElevatedButton(
-                        onPressed: login,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFF97316),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text(
-                          "Sign in",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
+                    MyButtonWidget(text: "Sign in", onPressed: login),
                     _gap, _gap,
                     //Or
                     Container(
                       alignment: .center,
                       child: Text(
                         "OR",
-                        style: TextStyle(fontSize: 11, color: Color(0xFFA8A29E)),
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFFA8A29E),
+                        ),
                       ),
                     ),
 
                     _gap, _gap,
                     //Signin with google
-                    SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: OutlinedButton(
-                        onPressed: () {},
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFAFAF9),
-                          foregroundColor: const Color(0xFF44403C),
-                          side: const BorderSide(color: Color(0xFFE7E5E4)),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: .center,
-                          children: [
-                            Image.asset(
-                              "assets/icons/google_icon.png",
-                              height: 29,
-                              width: 29,
-                            ),
-                            const SizedBox(width: 20),
-                            const Text(
-                              "Continue with Google",
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    GoogleButtonWidget(onPressed: () {}),
                     _gap,
                     // Register
                     Row(

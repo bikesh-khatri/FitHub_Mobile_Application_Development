@@ -1,4 +1,6 @@
+import 'package:fithub/models/onboarding_model.dart';
 import 'package:fithub/pages/login_page.dart';
+import 'package:fithub/widgets/my_button_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -13,6 +15,30 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
+  // Data for each screen
+  final List<OnboardingModel> _pages = const [
+    OnboardingModel(
+      image: 'assets/images/onboarding_1.png',
+      fadeEnd: 0.62,
+      title: "Track Your Workouts",
+      message: "Log every set and rep in one place.",
+    ),
+    OnboardingModel(
+      image: 'assets/images/onboarding_2.png',
+      fadeEnd: 0.78,
+      title: "Build Your Strength",
+      message: "Stay consistent and get stronger every week.",
+    ),
+    OnboardingModel(
+      image: 'assets/images/onboarding_3.png',
+      fadeEnd: 0.69,
+      title: "See Your Progress",
+      message: "Watch how far you've come and keep going.",
+    ),
+  ];
+
+  bool get _isLastPage => _currentPage == _pages.length - 1;
+
   // Go to login page
   void goToLogin() {
     Navigator.pushReplacement(
@@ -23,7 +49,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   // Next / Get Started button
   void onButtonPressed() {
-    if (_currentPage == 2) {
+    if (_isLastPage) {
       goToLogin();
     } else {
       _pageController.nextPage(
@@ -34,16 +60,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   // Common layout for each screen
-  Widget buildPage(
-    String image,
-     double fadeEnd, 
-     String title, 
-     String message) {
+  Widget _buildPage(OnboardingModel page) {
     return Stack(
       fit: StackFit.expand,
       children: [
         // Background image
-        Image.asset(image, fit: BoxFit.fitWidth, alignment: Alignment.topCenter),
+        Image.asset(
+          page.image,
+          fit: BoxFit.fitWidth,
+          alignment: Alignment.topCenter,
+        ),
 
         // Fade to black at the bottom for the text
         Container(
@@ -52,7 +78,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: const [Colors.transparent, Colors.black],
-              stops: [fadeEnd - 0.2, fadeEnd],
+              stops: [page.fadeEnd - 0.2, page.fadeEnd],
             ),
           ),
         ),
@@ -65,7 +91,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               mainAxisAlignment: .end,
               children: [
                 Text(
-                  title,
+                  page.title,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 24,
@@ -75,7 +101,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 ),
                 _gap,
                 Text(
-                  message,
+                  page.message,
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 14, color: Colors.white70),
                 ),
@@ -100,7 +126,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Three screens
+          // Onboarding screens
           PageView(
             controller: _pageController,
             onPageChanged: (index) {
@@ -108,31 +134,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 _currentPage = index;
               });
             },
-            children: [
-              // Screen 1
-              buildPage(
-                'assets/images/onboarding_1.png',
-                0.62,
-                "Track Your Workouts",
-                "Log every set and rep in one place.",
-              ),
-
-              // Screen 2
-              buildPage(
-                'assets/images/onboarding_2.png',
-                0.78,
-                "Build Your Strength",
-                "Stay consistent and get stronger every week.",
-              ),
-
-              // Screen 3
-              buildPage(
-                'assets/images/onboarding_3.png',
-                0.69,
-                "See Your Progress",
-                "Watch how far you've come and keep going.",
-              ),
-            ],
+            children: [for (final page in _pages) _buildPage(page)],
           ),
 
           // Logo, skip button, dots and bottom button
@@ -154,7 +156,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       // Skip button
                       TextButton(
                         onPressed: goToLogin,
-                        style: TextButton.styleFrom(backgroundColor: Colors.black38),
+                        style: TextButton.styleFrom(
+                          backgroundColor: Colors.black38,
+                        ),
                         child: const Text(
                           "Skip",
                           style: TextStyle(
@@ -172,7 +176,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   Row(
                     mainAxisAlignment: .center,
                     children: [
-                      for (int i = 0; i < 3; i++)
+                      for (int i = 0; i < _pages.length; i++)
                         Container(
                           width: 8,
                           height: 8,
@@ -189,26 +193,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   _gap, _gap,
 
                   // Next / Get Started button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: onButtonPressed,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFF97316),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        _currentPage == 2 ? "Get Started" : "Next",
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  MyButtonWidget(
+                    text: _isLastPage ? "Get Started" : "Next",
+                    onPressed: onButtonPressed,
                   ),
                 ],
               ),

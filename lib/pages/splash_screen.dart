@@ -2,7 +2,7 @@ import 'package:fithub/pages/onboarding_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  const new({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
