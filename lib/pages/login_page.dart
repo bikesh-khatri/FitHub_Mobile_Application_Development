@@ -124,11 +124,6 @@ class _LoginPageState extends State<LoginPage> {
                       validator: LoginModel.validatePassword,
                       isObscure: true,
                       borderColor: Colors.white,
-                      suffixIcon: const Icon(
-                        Icons.visibility_outlined,
-                        size: 18,
-                        color: Color(0xFFA8A29E),
-                      ),
                       suffixIconConstraints: const BoxConstraints(
                         minWidth: 44,
                         minHeight: 40,

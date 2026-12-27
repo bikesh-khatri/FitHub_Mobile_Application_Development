@@ -134,11 +134,6 @@ class _RegisterPageState extends State<RegisterPage> {
                       validator: RegisterModel.validatePassword,
                       isObscure: true,
                       borderColor: Colors.white,
-                      suffixIcon: const Icon(
-                        Icons.visibility_outlined,
-                        size: 18,
-                        color: Color(0xFFA8A29E),
-                      ),
                     ),
                     _gap,
                     //Confirm Password Field
@@ -160,11 +155,6 @@ class _RegisterPageState extends State<RegisterPage> {
                           ),
                       isObscure: true,
                       borderColor: Colors.white,
-                      suffixIcon: const Icon(
-                        Icons.visibility_outlined,
-                        size: 18,
-                        color: Color(0xFFA8A29E),
-                      ),
                     ),
                     _gap, _gap,
                     // Register button
