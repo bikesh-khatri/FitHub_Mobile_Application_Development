@@ -115,7 +115,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     _gap,
                     MyTextFormField(
                       controller: _emailController,
-                      hintText: "bikesh@example.com",
+                      hintText: "ram@example.com",
                       validator: RegisterModel.validateEmail,
                       keyboardType: TextInputType.emailAddress,
                     ),
