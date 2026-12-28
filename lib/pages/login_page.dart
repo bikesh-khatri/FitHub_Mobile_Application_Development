@@ -80,6 +80,7 @@ class _LoginPageState extends State<LoginPage> {
                     const Text(
                       "Welcome Back",
                       style: TextStyle(
+                        fontFamily: 'Poppins',
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
@@ -104,7 +105,7 @@ class _LoginPageState extends State<LoginPage> {
                     _gap,
                     MyTextFormField(
                       controller: _emailController,
-                      hintText: "bikesh@gmail.com",
+                      hintText: "ram@example.com",
                       validator: LoginModel.validateEmail,
                       keyboardType: TextInputType.emailAddress,
                     ),

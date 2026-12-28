@@ -94,6 +94,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   page.title,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
+                    fontFamily: 'Poppins',
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -162,6 +163,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         child: const Text(
                           "Skip",
                           style: TextStyle(
+                            fontFamily: 'Poppins',
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,

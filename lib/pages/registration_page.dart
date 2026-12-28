@@ -73,6 +73,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     const Text(
                       "Create your account",
                       style: TextStyle(
+                        fontFamily: 'Poppins',
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: Colors.black,

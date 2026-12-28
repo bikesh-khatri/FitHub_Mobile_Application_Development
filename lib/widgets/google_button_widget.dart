@@ -25,7 +25,11 @@ class GoogleButtonWidget extends StatelessWidget {
             const SizedBox(width: 20),
             const Text(
               "Continue with Google",
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                fontFamily: 'Poppins',
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),

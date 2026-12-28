@@ -8,6 +8,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        // Inter for all text, Poppins for app bar titles
+        fontFamily: 'Inter',
+        textTheme: const TextTheme(
+          titleLarge: TextStyle(
+            fontFamily: 'Poppins',
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
       home: const SplashScreen(),
     );
   }
