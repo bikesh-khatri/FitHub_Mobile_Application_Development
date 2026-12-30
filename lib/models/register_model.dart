@@ -21,6 +21,33 @@ class RegisterModel {
     return null;
   }
 
+  // Phone number validation
+  static String? validatePhone(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return "Phone number cannot be empty";
+    }
+    if (!RegExp(r'^[0-9]{10}$').hasMatch(value.trim())) {
+      return "Phone number must be 10 digits";
+    }
+    return null;
+  }
+
+  // Gender validation
+  static String? validateGender(String? value) {
+    if (value == null) {
+      return "Please select your gender";
+    }
+    return null;
+  }
+
+  // Address validation
+  static String? validateAddress(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return "Address cannot be empty";
+    }
+    return null;
+  }
+
   // Password validation
   static String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
