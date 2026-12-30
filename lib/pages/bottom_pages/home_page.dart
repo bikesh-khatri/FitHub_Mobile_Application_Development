@@ -1,4 +1,3 @@
-import 'package:fithub/models/stat_model.dart';
 import 'package:fithub/widgets/my_button_widget.dart';
 import 'package:fithub/widgets/stat_card_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,18 +7,10 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Dummy data
-    const List<StatModel> stats = [
-      StatModel(label: "Weight", value: "72", unit: "kg", note: "Goal: 70 kg"),
-      StatModel(label: "BMI", value: "23.1", note: "Healthy range"),
-      StatModel(label: "Steps today", value: "6,420", note: "Goal: 8,000"),
-      StatModel(label: "Workouts", value: "3 of 4", progress: 0.75),
-    ];
-
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
-        crossAxisAlignment: .start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Greeting
           const Row(
@@ -45,30 +36,22 @@ class HomePage extends StatelessWidget {
 
           // Today's workout
           Container(
-            width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               image: const DecorationImage(
                 image: AssetImage('assets/images/background_pic.png'),
                 fit: BoxFit.cover,
-                // Darken the image so the text is readable
-                colorFilter: ColorFilter.mode(
-                  Color(0xB3000000),
-                  BlendMode.darken,
-                ),
+                // Darken the photo so the text is readable
+                colorFilter: ColorFilter.mode(Colors.black54, BlendMode.darken),
               ),
             ),
             child: Column(
-              crossAxisAlignment: .start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   "TODAY'S WORKOUT",
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFFFB923C),
-                  ),
+                  style: TextStyle(fontSize: 11, color: Color(0xFFFB923C)),
                 ),
                 const SizedBox(height: 6),
                 const Text(
@@ -94,30 +77,58 @@ class HomePage extends StatelessWidget {
           ),
           const SizedBox(height: 24),
 
-          // Stat cards
-          GridView.count(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 1.5,
-            // The page scrolls, not the grid
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [for (final stat in stats) StatCardWidget(stat: stat)],
+          // Weight and BMI
+          const Row(
+            children: [
+              Expanded(
+                child: StatCardWidget(
+                  label: "Weight",
+                  value: "72 kg",
+                  note: "Goal: 70 kg",
+                ),
+              ),
+              SizedBox(width: 12),
+              Expanded(
+                child: StatCardWidget(
+                  label: "BMI",
+                  value: "23.1",
+                  note: "Healthy range",
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          // Steps and workouts
+          const Row(
+            children: [
+              Expanded(
+                child: StatCardWidget(
+                  label: "Steps today",
+                  value: "6,420",
+                  note: "Goal: 8,000",
+                ),
+              ),
+              SizedBox(width: 12),
+              Expanded(
+                child: StatCardWidget(
+                  label: "Workouts",
+                  value: "3 of 4",
+                  progress: 0.75,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 24),
 
           // Weekly review
-          Card(
+          const Card(
             color: Colors.white,
             margin: EdgeInsets.zero,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: const Padding(
+            child: Padding(
               padding: EdgeInsets.all(14),
               child: Column(
-                crossAxisAlignment: .start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     "WEEKLY REVIEW",
