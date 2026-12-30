@@ -1,5 +1,3 @@
-import 'package:fithub/utils/validators.dart';
-
 class LoginModel {
   final String email;
   final String password;
@@ -7,7 +5,15 @@ class LoginModel {
   LoginModel({required this.email, required this.password});
 
   // Email validation
-  static String? validateEmail(String? value) => validateEmailAddress(value);
+  static String? validateEmail(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return "Email cannot be empty";
+    }
+    if (!RegExp(r'^[\w.+-]+@([\w-]+\.)+[A-Za-z]{2,}$').hasMatch(value)) {
+      return "Enter a valid email";
+    }
+    return null;
+  }
 
   // Password validation
   static String? validatePassword(String? value) {
