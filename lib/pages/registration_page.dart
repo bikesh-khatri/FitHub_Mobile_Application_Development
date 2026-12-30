@@ -22,14 +22,42 @@ class _RegisterPageState extends State<RegisterPage> {
   //controllers
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _addressController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
       TextEditingController();
+
+  String? _selectedGender;
+
+  // Same text size as the other fields
+  static const _genderStyle = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.normal,
+  );
+
+  // To display genders in dropdown
+  final List<DropdownMenuItem<String>> _genders = const [
+    DropdownMenuItem(
+      value: "Male",
+      child: Text("Male", style: _genderStyle),
+    ),
+    DropdownMenuItem(
+      value: "Female",
+      child: Text("Female", style: _genderStyle),
+    ),
+    DropdownMenuItem(
+      value: "Other",
+      child: Text("Other", style: _genderStyle),
+    ),
+  ];
 
   @override
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
+    _phoneController.dispose();
+    _addressController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
@@ -118,6 +146,86 @@ class _RegisterPageState extends State<RegisterPage> {
                       hintText: "ram@example.com",
                       validator: RegisterModel.validateEmail,
                       keyboardType: TextInputType.emailAddress,
+                    ),
+                    _gap,
+                    //Phone Number Field
+                    const Text(
+                      "Phone number",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ),
+                    _gap,
+                    MyTextFormField(
+                      controller: _phoneController,
+                      hintText: "98XXXXXXXX",
+                      validator: RegisterModel.validatePhone,
+                      keyboardType: TextInputType.phone,
+                    ),
+                    _gap,
+                    //Gender Field
+                    const Text(
+                      "Gender",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ),
+                    _gap,
+                    DropdownButtonFormField<String>(
+                      initialValue: _selectedGender,
+                      items: _genders,
+                      onChanged: (value) {
+                        setState(() {
+                          _selectedGender = value;
+                        });
+                      },
+                      validator: RegisterModel.validateGender,
+                      decoration: InputDecoration(
+                        hintText: "Select gender",
+                        hintStyle: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.normal,
+                          color: Colors.grey,
+                        ),
+                        filled: true,
+                        fillColor: const Color(0xFFE7E5E4),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(color: Colors.grey),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: Colors.blueAccent,
+                          ),
+                        ),
+                        errorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(color: Colors.red),
+                        ),
+                        
+                      ),
+                    ),
+                    _gap,
+                    //Address Field
+                    const Text(
+                      "Address",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ),
+                    _gap,
+                    MyTextFormField(
+                      controller: _addressController,
+                      hintText: "Kathmandu, Nepal",
+                      validator: RegisterModel.validateAddress,
+                      keyboardType: TextInputType.streetAddress,
                     ),
                     _gap,
                     //Password Field
